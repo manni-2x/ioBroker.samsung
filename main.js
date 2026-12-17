@@ -22,7 +22,7 @@ var onOffTimer;
 const deviceConfig = {
     ip: null,
     appId: '721b6fce-4ee6-48ba-8045-955a539edadb',
-    userId:  adapter.config.userid || '654321',
+    userId: '654321',
 }
 var cnt       = 0;        // new 11.2024
 var delayTime = 10000;    // new 11.2025
@@ -168,7 +168,8 @@ async function main() {
 
 		if (adapter.config.ip) {
             adapter.log.debug('Initializing HJ lib');
-            deviceConfig.ip = adapter.config.ip;
+            deviceConfig.ip     = adapter.config.ip;
+			deviceConfig.userId = adapter.config.userid || '654321';
 			if (remoteHJ?.eventEmitter) remoteHJ.eventEmitter.removeAllListeners();
             remoteHJ = new SamsungHJ(deviceConfig);
 			

@@ -22,7 +22,7 @@ var onOffTimer;
 const deviceConfig = {
     ip: null,
     appId: '721b6fce-4ee6-48ba-8045-955a539edadb',
-    userId: '654321',
+    userId:  adapter.config.userid || '654321',
 }
 var cnt       = 0;        // new 11.2024
 var delayTime = 10000;    // new 11.2025
